@@ -1,12 +1,24 @@
 cff-version: 1.2.0
 message: "If you use this code or build on these findings, please cite it as below."
-title: "A Failure That AUROC Does Not Show: Out-of-Scope Rejection under JPEG Compression in Smartphone Durian Disease Classifiers"
+title: "High AUROC Masks Out-of-Scope Rejection Failures Under JPEG Compression in Smartphone Durian Disease Classifiers"
 type: software
 authors:
   - family-names: "Kuttasena"
     given-names: "Thanadon"
-    affiliation: "Thammasat University, Thailand"
+    affiliation: "Sirindhorn International Institute of Technology, Thammasat University, Thailand"
     orcid: "https://orcid.org/0009-0004-4176-0492"
+  - family-names: "Horanont"
+    given-names: "Teerayut"
+    affiliation: "Sirindhorn International Institute of Technology, Thammasat University, Thailand"
+    orcid: "https://orcid.org/0000-0002-3452-8845"
+  - family-names: "Jangsawang"
+    given-names: "Woraman"
+    affiliation: "Sirindhorn International Institute of Technology, Thammasat University, Thailand"
+    orcid: "https://orcid.org/0009-0004-6351-8787"
+  - family-names: "Lamichhane"
+    given-names: "Badri Raj"
+    affiliation: "Sirindhorn International Institute of Technology, Thammasat University, Thailand; Institute of Engineering, Tribhuvan University, Nepal"
+    orcid: "https://orcid.org/0000-0001-5873-6254"
 repository-code: "https://github.com/FinnySS/durian-ood-jpeg"
 license: MIT
 version: "1.0.0"
@@ -22,14 +34,20 @@ keywords:
 abstract: >-
   Code and pre-specified experiments for a study of out-of-scope rejection in
   smartphone durian disease classifiers. A classifier with about 96% accuracy and
-  an AUROC of about 0.99 labelled about 43% of reduced, JPEG-compressed
+  an AUROC of about 0.99 labelled about 43.7% of reduced, JPEG-compressed
   out-of-scope images as diseased under the top-1 rule. Pre-specified experiments
   traced the failure to JPEG compression rather than resolution.
 preferred-citation:
   type: unpublished
-  title: "A Failure That AUROC Does Not Show: Out-of-Scope Rejection under JPEG Compression in Smartphone Durian Disease Classifiers"
+  title: "High AUROC Masks Out-of-Scope Rejection Failures Under JPEG Compression in Smartphone Durian Disease Classifiers"
   authors:
     - family-names: "Kuttasena"
       given-names: "Thanadon"
+    - family-names: "Horanont"
+      given-names: "Teerayut"
+    - family-names: "Jangsawang"
+      given-names: "Woraman"
+    - family-names: "Lamichhane"
+      given-names: "Badri Raj"
   year: 2026
   notes: "Manuscript in preparation."
