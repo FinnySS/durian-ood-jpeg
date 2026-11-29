@@ -1,0 +1,96 @@
+{
+ "criteria": {
+  "level": "112px",
+  "M_lattice_auc_min": 0.9,
+  "G_min_seeds": 3,
+  "G_min_acc_disease": 90.0,
+  "F_explains_max_rate": 20.0,
+  "F_explains_min_drop": 20.0,
+  "F_not_min_rate": 30.0,
+  "secondary_nojpeg_min_rate": 30.0,
+  "fmt": {
+   "size": 224,
+   "quality": 75,
+   "resample": "bicubic",
+   "back_to": 256
+  }
+ },
+ "M": true,
+ "G": true,
+ "manipulation": {
+  "orig": {
+   "auc": 0.6215128962790948,
+   "median_inscope": 0.4081144468088799,
+   "median_oos": 0.3606230528426208,
+   "median_period_inscope": 8.126984126984127
+  },
+  "fmt": {
+   "auc": 0.9794827662969741,
+   "median_inscope": 0.8542007216373193,
+   "median_oos": 0.3606230528426208,
+   "median_period_inscope": 6.095238095238095
+  },
+  "fmt_nojpeg": {
+   "auc": 0.7739519063810043,
+   "median_inscope": 0.518075321370731,
+   "median_oos": 0.3606230528426208,
+   "median_period_inscope": 8.0
+  }
+ },
+ "base_fmt_rate": 95.23809523809524,
+ "diff": 51.515151515151516,
+ "ci": [
+  42.85714285714285,
+  59.82905982905982
+ ],
+ "verdict": "format does not explain the difference",
+ "nojpeg_rate": 44.15584415584416,
+ "secondary": "no fixed reading applies",
+ "sources": [
+  [
+   "base",
+   1,
+   "reused_checkpoint"
+  ],
+  [
+   "base",
+   2,
+   "reused_checkpoint"
+  ],
+  [
+   "base",
+   42,
+   "reused_checkpoint"
+  ],
+  [
+   "base_fmt",
+   1,
+   "trained"
+  ],
+  [
+   "base_fmt",
+   2,
+   "trained"
+  ],
+  [
+   "base_fmt",
+   42,
+   "trained"
+  ],
+  [
+   "base_fmt_nojpeg",
+   1,
+   "trained"
+  ],
+  [
+   "base_fmt_nojpeg",
+   2,
+   "trained"
+  ],
+  [
+   "base_fmt_nojpeg",
+   42,
+   "trained"
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "written_utc": "2026-11-25T17:33:14.138104+00:00",
+ "criteria": {
+  "level": "112px",
+  "M_lattice_auc_min": 0.9,
+  "G_min_seeds": 3,
+  "G_min_acc_disease": 90.0,
+  "F_explains_max_rate": 20.0,
+  "F_explains_min_drop": 20.0,
+  "F_not_min_rate": 30.0,
+  "secondary_nojpeg_min_rate": 30.0,
+  "fmt": {
+   "size": 224,
+   "quality": 75,
+   "resample": "bicubic",
+   "back_to": 256
+  }
+ },
+ "arms": {
+  "base": "orig",
+  "base_fmt": "fmt",
+  "base_fmt_nojpeg": "fmt_nojpeg"
+ },
+ "new_arms": [
+  "base_fmt",
+  "base_fmt_nojpeg"
+ ],
+ "seeds": [
+  42,
+  1,
+  2
+ ],
+ "models": [
+  "efficientnet_b0.ra_in1k"
+ ],
+ "quality_aug": {
+  "p_downscale": 0.6,
+  "scale": [
+   0.25,
+   1.0
+  ],
+  "p_jpeg": 0.6,
+  "jpeg_q": [
+   30,
+   96
+  ],
+  "p_noise": 0.3
+ }
+}

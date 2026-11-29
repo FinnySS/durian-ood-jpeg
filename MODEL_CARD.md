@@ -34,6 +34,7 @@
 
 * AUROC for durian versus out-of-scope stays about 0.99 at 112 px for `base`; it does **not** reveal the failure above.
 * Rejecting images whose out-of-scope probability exceeds a validation-set threshold lowered the 112-px rate to 5.6% (`base`), or 1.3% with JPEG augmentation, at a cost of about 5% of clean in-scope images rejected.
+* External out-of-scope test set (344 iNaturalist photographs, 112 px + JPEG quality 70): `base` accepted 42.0% under the top-1 rule, and `qaug_jpeg` with the out-of-scope probability rule 1.3%.
 * Field (non-durian photographs, two orchards, original quality): `qaug` rejected 57 of 59 on O1 (seed 42) and 99.7% on O2 (mean of three seeds).
 
 Full results, intervals and pre-specified criteria are in the paper and `results/`.
@@ -41,6 +42,7 @@ Full results, intervals and pre-specified criteria are in the paper and `results
 ## Known failure modes
 
 * **Small JPEG-compressed images** (small photos, thumbnails, tight crops of compressed photos) of non-durian scenes can be labelled as a disease. JPEG augmentation reduces but does not remove this, especially at 80 px.
+* **Compression history of the reject class.** A model trained on in-scope images whose compression history differs from that of the reject class can look perfect on clean images (0.0% accepted) and fail on compressed ones (95.2%); see notebook 25.
 * **Look-alikes.** Lichen-like patches on the bark of other trees were labelled *pink disease* with high confidence.
 * **Distribution shift.** Training images are close-ups from one Vietnamese dataset. Mid-distance or whole-tree photographs from Thai orchards are mostly assigned to `other`.
 

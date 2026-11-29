@@ -48,3 +48,11 @@ These properties are reported as observations, not as errors in the dataset.
 ## 6. Example image
 
 `examples/orchard_nondurian.jpg` is one non-durian photograph from orchard O2 (leaf litter, irrigation hoses and grass; no people or landmarks). It is the photograph shown in the paper's stress-test figure and is used by `notebooks/example_stress_test.ipynb`.
+
+## 7. External out-of-scope test set
+
+Used by `notebooks/26_external_ood.ipynb`. It holds 344 iNaturalist observations: 273 photographs of crops common in Southeast Asian orchards (coconut, jackfruit, longan, banana, mango, rambutan, coffee, rubber, oil palm, mangosteen) and 71 of animals and fungi. Licences are CC BY (277) and CC0 (67). The photographs were downloaded on 21 November 2026, after all models had been trained.
+
+The list with identifiers, licences and attribution is in `data/external_ood/inat_external_ood_list.csv`. The images are not redistributed; they can be fetched from the `url` column.
+
+Exclusion rules: an observation or photograph identifier shared with the 600 study images, or a near-duplicate of one (perceptual hash Hamming distance <= 6). None was excluded.

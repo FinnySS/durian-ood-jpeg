@@ -22,7 +22,9 @@ EfficientNet-B0 unless stated, three seeds, 77 out-of-scope test images.
 | Does matching the resolution of the two data sources remove the failure? | No. It closed 6% of the gap (criterion ≥ 50%). |
 | Is JPEG the cause? | Yes. JPEG-only augmentation closed 103% of the gap, resize-only 11%, noise-only 6%. |
 | Other architectures? | JPEG-only closed 86% (MobileNetV3-Large, confirmed) and 77% (MobileNetV4-Conv-S, below the 80% criterion). Resize-only helped in none. |
-| Second durian dataset (DurianLDD)? | Same direction, about one fifth as large (7.8% against 43.7%); the replication criterion (20 points) was not met. |
+| Second durian dataset (DurianLDD)? | Same direction, about one fifth as large (7.8% against 43.7%); the replication criterion (20 points) was not met. The smaller failure is not due to the file format of that dataset (format swap below). |
+| What creates the cue? | A difference in compression history between in-scope and out-of-scope images. Re-encoding only the disease images as JPEG (DurianLDD file format) raised the failure to 95.2% while clean out-of-scope images were still rejected (0.0%); resizing them without JPEG changed nothing (44.2%). Exploratory reading of a pre-specified experiment. |
+| Does the failure hold on independent out-of-scope photographs? | Yes. 42.0% of 344 iNaturalist photographs of orchard crops and animals were accepted at 112 px + JPEG (43.7% on the 77 test images); the remedy gave 1.3% on both. |
 | Photographs sent through LINE, Messenger or as screenshots? | None accepted on any path. The risk is images that are already small when compressed. |
 | Does the decision rule matter? | Yes. For the untreated model at 112 px: 43.7% accepted under top-1, 22.5% under max-confidence ≥ 0.60 (the server rule), 5.6% under a threshold on the out-of-scope probability. |
 | What reduces false acceptance? | JPEG augmentation of every class and a threshold on the out-of-scope probability fitted on validation images: 43.7% → 1.3% at 112 px, with about 5% of clean in-scope images rejected (up to 13% of compressed in-scope images on the second dataset). |
@@ -45,7 +47,7 @@ In the field, lichen-like bark on a non-durian tree was labelled pink disease wi
 
 ```
 src/durian_ood/      stress test, quality-aware augmentation, decision rules, calibration, Grad-CAM
-notebooks/           the three experiments with pre-specified criteria, and a short example
+notebooks/           the experiments with pre-specified criteria, and a short example
 results/             summary files written by those notebooks, with the recorded criteria
 figure_scripts/      paper figures whose inputs are public
 tests/               checks that src/ reproduces the notebook code exactly
@@ -59,8 +61,10 @@ docs/figures/        figures used in this README
 | `13_control_quality_matching.ipynb` | does the resolution difference between sources cause the failure? | fixed before the run; labelled P1–P4 in the notebook, C1–C4 in the paper |
 | `14_jpeg_confirmation.ipynb` | JPEG versus resize versus noise components; orchard photographs; dose-response | P1–P3, G, S1–S4, recorded in `results/14_jpeg_confirmation/preregistration.json` |
 | `22_jpeg_three_architectures.ipynb` | the component test in MobileNetV3-Large and MobileNetV4-Conv-S | G, P1, P2, recorded in `results/22_jpeg_three_architectures/preregistration.json` |
+| `25_format_swap.ipynb` | does the file format of the second dataset explain its smaller failure? Disease images are converted to that format and the baseline is retrained; Kaggle GPU, about 1 h | M, G, F, recorded in `results/25_format_swap/preregistration.json` |
+| `26_external_ood.ipynb` | do the findings hold on 344 independent out-of-scope photographs? Trained checkpoints only, no training; CPU, about 10 min | E1, E2, recorded in `results/26_external_ood/preregistration.json` |
 
-The notebooks are the code that produced the paper's results, with comments and messages translated to English. The criteria were not changed, and notebooks 14 and 22 refuse to run if they differ from the recorded `preregistration.json`. Other analysis code (data audit, splitting, benchmark, field evaluation) is available from the authors on request.
+The notebooks are the code that produced the paper's results, with comments and messages translated to English. The criteria were not changed, and notebooks 14, 22, 25 and 26 refuse to run if they differ from the recorded `preregistration.json`. Other analysis code (data audit, splitting, benchmark, field evaluation) is available from the authors on request.
 
 ## Getting started
 
@@ -96,7 +100,7 @@ Paper experiments without code here: decision-rule and standard-detector compari
 * The field data (two orchards in Ranong Province, two phone models) contain no diseased durian, and decision thresholds have not been validated on field photographs of real symptoms.
 * The decision-rule comparison and the DINOv2 gate combination are exploratory; the threshold is very low (0.003–0.021) and sensitive to calibration.
 * Public class labels have not been checked by a plant pathologist.
-* With 77 out-of-scope test images, one image moves a rate by 1.3 points.
+* With 77 out-of-scope test images, one image moves a rate by 1.3 points. An external set of 344 photographs gave the same rates with narrower intervals.
 
 Orchard photographs are not released. Most iNaturalist images in the out-of-scope class are CC BY-NC, so only observation identifiers are shared. Data sources and licences are in [DATA.md](DATA.md); intended use and known failure modes in [MODEL_CARD.md](MODEL_CARD.md). No images other than the example and no model weights are distributed.
 

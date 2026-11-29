@@ -1,0 +1,24 @@
+{
+ "written_utc": "2026-11-25T17:02:30.679825+00:00",
+ "criteria": {
+  "level": "112px",
+  "E1_min_rate": 20.0,
+  "E1_min_lower": 10.0,
+  "E1_max_resize_only": 10.0,
+  "E2_max_rate": 5.0,
+  "phash_max_hamming": 6,
+  "tau_quantile": 0.95,
+  "n_boot": 2000
+ },
+ "arms": [
+  "base",
+  "qaug",
+  "qaug_jpeg"
+ ],
+ "seeds": [
+  42,
+  1,
+  2
+ ],
+ "model": "efficientnet_b0.ra_in1k"
+}

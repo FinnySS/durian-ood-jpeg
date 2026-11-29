@@ -54,7 +54,8 @@ service_account*.json
 !examples/*.jpg
 
 # ---- data folders --------------------------------------------------------
-data/
+data/*
+!data/external_ood/
 datasets/
 durian_raw/
 durian_work/

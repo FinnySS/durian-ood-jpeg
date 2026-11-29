@@ -1,0 +1,45 @@
+{
+ "criteria": {
+  "level": "112px",
+  "E1_min_rate": 20.0,
+  "E1_min_lower": 10.0,
+  "E1_max_resize_only": 10.0,
+  "E2_max_rate": 5.0,
+  "phash_max_hamming": 6,
+  "tau_quantile": 0.95,
+  "n_boot": 2000
+ },
+ "n_eligible": 344,
+ "E1": true,
+ "E2": true,
+ "base_top1": {
+  "arm": "base",
+  "variant": "112px",
+  "rule": "top1",
+  "accepted": 41.95736434108527,
+  "ci_lo": 37.5968992248062,
+  "ci_hi": 46.22093023255814,
+  "n_images": 344,
+  "n_seeds": 3
+ },
+ "base_resize_only": {
+  "arm": "base",
+  "variant": "112px_nojpeg",
+  "rule": "top1",
+  "accepted": 2.3255813953488373,
+  "ci_lo": 1.1627906976744184,
+  "ci_hi": 3.7790697674418605,
+  "n_images": 344,
+  "n_seeds": 3
+ },
+ "qaug_jpeg_tau": {
+  "arm": "qaug_jpeg",
+  "variant": "112px",
+  "rule": "p_o<=tau",
+  "accepted": 1.2596899224806202,
+  "ci_lo": 0.4844961240310077,
+  "ci_hi": 2.325581395348837,
+  "n_images": 344,
+  "n_seeds": 3
+ }
+}
