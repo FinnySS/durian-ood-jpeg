@@ -113,7 +113,7 @@ See [CITATION.cff](CITATION.cff). Until the paper is published:
   title  = {High {AUROC} Masks Out-of-Scope Rejection Failures Under {JPEG}
             Compression in Smartphone Durian Disease Classifiers},
   author = {Kuttasena, Thanadon and Horanont, Teerayut and
-            Jangsawang, Woraman and Lamichhane, Badri Raj},
+            Jangsawang, Woraman and Lamichhane, Badri Raj and Yu, Pakpum},
   year   = {2026},
   note   = {Manuscript in preparation},
   howpublished = {\url{https://github.com/FinnySS/durian-ood-jpeg}}
